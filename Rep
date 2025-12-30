@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>نموذج بيانات العميل</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            direction: rtl;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .form-container {
+            background: #ffffff;
+            padding: 20px;
+            max-width: 500px;
+            margin: auto;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        label {
+            font-weight: bold;
+            margin-top: 15px;
+            display: block;
+        }
+        select, input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+        }
+        button {
+            margin-top: 20px;
+            padding: 12px;
+            width: 100%;
+            background-color: #28a745;
+            color: #fff;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        #map {
+            margin-top: 20px;
+            width: 100%;
+            height: 300px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="form-container">
+    <h2>تسجيل بيانات العميل</h2>
+
+    <label>اسم المندوب</label>
+    <select id="salesman">
+        <option value="">اختر المندوب</option>
+        <option>مندوب 1</option>
+        <option>مندوب 2</option>
+        <option>مندوب 3</option>
+    </select>
+
+    <label>المنطقة</label>
+    <select id="area">
+        <option value="">اختر المنطقة</option>
+        <option>منطقة 1</option>
+        <option>منطقة 2</option>
+        <option>منطقة 3</option>
+    </select>
+
+    <label>اسم العميل</label>
+    <input type="text" id="customerName" placeholder="اكتب اسم العميل">
+
+    <button type="button" onclick="getLocation()">📍 تحديد موقع العميل</button>
+
+    <!-- Hidden Fields -->
+    <input type="hidden" id="latitude">
+    <input type="hidden" id="longitude">
+
+    <div id="map"></div>
+</div>
+
+<script>
+function getLocation() {
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(showMap, showError);
+    } else {
+        alert("المتصفح لا يدعم تحديد الموقع");
+    }
+}
+
+function showMap(position) {
+    const lat = position.coords.latitude;
+    const lng = position.coords.longitude;
+
+    document.getElementById("latitude").value = lat;
+    document.getElementById("longitude").value = lng;
+
+    const mapDiv = document.getElementById("map");
+    mapDiv.style.display = "block";
+
+    mapDiv.innerHTML = `
+        <iframe
+            width="100%"
+            height="300"
+            frameborder="0"
+            style="border:0"
+            src="https://www.google.com/maps?q=${lat},${lng}&z=15&output=embed"
+            allowfullscreen>
+        </iframe>
+    `;
+}
+
+function showError(error) {
+    alert("تعذر الحصول على الموقع. تأكد من السماح بالوصول إلى GPS.");
+}
+</script>
+
+</body>
+</html>
